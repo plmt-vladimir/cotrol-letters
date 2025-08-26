@@ -1,0 +1,89 @@
+/* Подключаем Tailwind v4: обязательно первой строкой */
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto&family=Onest:wght@400;600&display=swap');
+
+:root {
+  --color-background: #fafcff;
+  --color-block: #ffffff;
+  --color-border: #D1D5DB;
+
+  --color-primary: #1A5DAA;
+  --color-primary-rgb: 26, 93, 170;
+
+  --color-secondary: #5FD4A7;
+  --color-secondary-rgb: 95, 212, 167;
+
+  --color-text: #1A5DAA;
+  --color-text-rgb: 26, 93, 170;
+
+  --color-muted: #94A3B8;
+  --color-muted-rgb: 148, 163, 184;
+
+  --color-error: #DC2626;
+  --color-error-rgb: 220, 38, 38;
+
+  --color-active: #5FD4A7;
+  --color-active-rgb: 95, 212, 167;
+}
+
+html.theme-dark {
+  --color-background: #0a0e16;
+  --color-block: #131c29;
+  --color-border: #374151;
+
+  --color-primary: #4e85c9;
+  --color-primary-rgb: 78, 133, 201;
+
+  --color-secondary: #586979;
+  --color-secondary-rgb: 88, 105, 121;
+
+  --color-text: #4e85c9;
+  --color-text-rgb: 78, 133, 201;
+
+  --color-muted: #384252;
+  --color-muted-rgb: 74, 79, 87;
+
+  --color-error: #c04e4e;
+  --color-error-rgb: 192, 78, 78;
+
+  --color-active: #4e85c9;
+  --color-active-rgb: 78, 133, 201;
+}
+
+/* base */
+@layer base {
+  html { transition: background-color .3s ease, color .3s ease; }
+  body {
+    @apply font-sans bg-[var(--color-background)] text-[var(--color-text)] m-0;
+  }
+}
+
+/* components */
+@layer components {
+  .btn-primary {
+    @apply bg-[var(--color-primary)] text-white border border-[var(--color-border)]
+           rounded-2xl px-5 py-2 font-sans
+           hover:bg-[rgb(var(--color-secondary-rgb))] transition;
+  }
+}
+
+/* utilities */
+@layer utilities {
+  .font-roboto { font-family: 'Roboto', sans-serif; }
+}
+
+/* Скроллбары */
+* { scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+  background-clip: content-box;
+}
